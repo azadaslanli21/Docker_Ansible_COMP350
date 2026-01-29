@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  control:
+    build: ./control
+    container_name: ansible-control
+    tty: true
+
+  managed1:
+    build: ./managed
+    container_name: managed1
+    ports:
+      - "2221:22"
+      - "8081:80"
+    tty: true
+
+  managed2:
+    build: ./managed
+    container_name: managed2
+    ports:
+      - "2222:22"
+      - "8082:80"
+    tty: true
+
